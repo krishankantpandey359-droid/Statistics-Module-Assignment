@@ -55,3 +55,10 @@ def test_validator_rejects_ids_that_duplicate_after_whitespace_normalization():
     frame.loc[1, "PID"] = str(frame.loc[0, "PID"]).strip()
     with pytest.raises(ValueError, match="after whitespace normalization"):
         validate_phone_data(frame)
+
+
+def test_validator_rejects_duplicate_column_names():
+    frame = load_data()
+    frame.columns = list(frame.columns[:-1]) + ["RAM"]
+    with pytest.raises(ValueError, match="duplicate column names"):
+        validate_phone_data(frame)
