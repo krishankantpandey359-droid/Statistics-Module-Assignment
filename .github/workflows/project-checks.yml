@@ -4,7 +4,7 @@ on:
     branches: ["main", "audit/**"]
   pull_request:
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   execute:
@@ -37,3 +37,17 @@ jobs:
           assert any(o.output_type in {'display_data','execute_result'} for c in cells for o in c.get('outputs',[])), 'No rendered outputs'
           print(f'Executed {len(cells)} non-empty code cells without errors.')
           PY
+
+      - name: Commit executed notebook outputs to main
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: |
+          cp "executed_statistics.ipynb" "Statistics_Module_Assignment_SINGLE_FILE (1).ipynb"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "Statistics_Module_Assignment_SINGLE_FILE (1).ipynb"
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: save verified notebook execution outputs"
+            git push
+          else
+            echo "Executed notebook outputs are already up to date."
+          fi
