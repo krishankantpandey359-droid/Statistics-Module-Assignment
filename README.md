@@ -28,7 +28,7 @@ The notebook loads the repository CSV when it is present and checks it against a
 
 ## Run locally
 
-Python 3.11 is recommended.
+Python 3.11 is the tested project version. CI and local installs use the same exact direct package versions from `requirements.txt`.
 
 ```bash
 python -m pip install -r requirements.txt
