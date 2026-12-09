@@ -66,6 +66,6 @@ The ID and binary flags are excluded from numeric measurement summaries. Correla
 
 The expanded test suite covers valid data, invalid values, duplicate IDs, summary completeness, bounded correlations and input non-mutation.
 
-## Latest GitHub Actions validation
+## GitHub Actions validation
 
-Latest successful main-branch GitHub Actions run verified on 5 December 2026: [run #47532977277](https://github.com/krishankantpandey359-droid/Statistics-Module-Assignment/actions/runs/47532977277). This confirms the configured automated checks for that commit, not every manual or deployment feature.
+Check the [GitHub Actions workflow history](https://github.com/krishankantpandey359-droid/Statistics-Module-Assignment/actions/workflows/project-checks.yml) for the latest run and its commit. A successful run confirms only the configured automated checks for that commit, not every manual or deployment feature.
